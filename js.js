@@ -35,7 +35,7 @@ function createTreeLeaves() {
 
     leafContainer.innerHTML = "";
 
-    const totalLeaves = 800;
+    const totalLeaves = 700;
     const positions = [];
 
     function insideHeart(x, y) {
