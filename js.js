@@ -103,7 +103,7 @@ createTreeLeaves();
 // Mode tes 20 detik dari sekarang: Date.now() + 20 * 1000
 // Ganti ke tanggal asli kalau sudah selesai tes, misal:
 // new Date("2027-06-02T00:00:00").getTime()
-const TARGET_TIME = Date.now() + 20 * 1000;
+const TARGET_TIME = new Date("2027-06-02T00:00:00").getTime()
 
 
 // ==========================================
