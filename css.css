@@ -10,9 +10,7 @@
     box-sizing: border-box;
 }
 
-
 :root {
-
     --pink: #ff176b;
     --pink-light: #ff5c9a;
     --pink-soft: #ff9fc3;
@@ -27,555 +25,289 @@
     --text-pink: #c51150;
 }
 
-
 html {
     scroll-behavior: smooth;
 }
 
-
 body {
-
     min-height: 100vh;
-
     overflow-x: hidden;
-
-    font-family:
-        "DM Sans",
-        sans-serif;
-
+    font-family: "DM Sans", sans-serif;
     color: white;
-
     position: relative;
-
     background:
-
-        radial-gradient(circle at 15% 15%,
-            rgba(255, 40, 130, .55),
-            transparent 24%),
-
-        radial-gradient(circle at 85% 20%,
-            rgba(255, 0, 100, .40),
-            transparent 25%),
-
-        radial-gradient(circle at 50% 80%,
-            rgba(255, 0, 100, .30),
-            transparent 35%),
-
-        linear-gradient(135deg,
-            #4b002d 0%,
-            #78003e 25%,
-            #ad0055 52%,
-            #650038 75%,
-            #350020 100%);
+        radial-gradient(circle at 15% 15%, rgba(255, 40, 130, .55), transparent 24%),
+        radial-gradient(circle at 85% 20%, rgba(255, 0, 100, .40), transparent 25%),
+        radial-gradient(circle at 50% 80%, rgba(255, 0, 100, .30), transparent 35%),
+        linear-gradient(135deg, #4b002d 0%, #78003e 25%, #ad0055 52%, #650038 75%, #350020 100%);
 }
-
 
 /* ========================================
    STARS
 ======================================== */
 
 body::before {
-
     content: "";
-
     position: fixed;
-
     inset: 0;
-
     pointer-events: none;
-
-    background-image:
-
-        radial-gradient(circle,
-            rgba(255, 255, 255, .9) 1px,
-            transparent 2px);
-
-    background-size:
-        45px 45px;
-
-    opacity: .30;
-
-    animation:
-        starsMove 15s linear infinite;
-
+    background-image: radial-gradient(circle, rgba(255, 255, 255, .9) 1px, transparent 2px);
+    background-size: 48px 48px;
+    opacity: .28;
+    animation: starsMove 18s linear infinite;
     z-index: 0;
 }
 
-
 body::after {
-
     content: "";
-
     position: fixed;
-
     inset: 0;
-
     pointer-events: none;
-
-    background:
-
-        radial-gradient(ellipse at center,
-            transparent 30%,
-            rgba(25, 0, 15, .42) 100%);
-
+    background: radial-gradient(ellipse at center, transparent 30%, rgba(25, 0, 15, .42) 100%);
     z-index: 1;
 }
 
-
 @keyframes starsMove {
-
     from {
-        transform:
-            translateY(0);
+        transform: translate3d(0, 0, 0);
     }
-
     to {
-        transform:
-            translateY(45px);
+        transform: translate3d(0, 48px, 0);
     }
 }
-
 
 /* ========================================
    HEADER
 ======================================== */
 
 header {
-
     width: 100%;
-
     min-height: 90px;
-
-    padding:
-        20px 7%;
-
+    padding: 20px 7%;
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
-
     position: relative;
-
     z-index: 20;
 }
-
 
 /* ========================================
    MUSIC
 ======================================== */
 
 .music-btn {
-
-    padding:
-        12px 22px;
-
-    border:
-        1px solid rgba(255, 255, 255, .28);
-
+    padding: 12px 22px;
+    border: 1px solid rgba(255, 255, 255, .28);
     border-radius: 30px;
-
-    background:
-        rgba(255, 255, 255, .10);
-
-    backdrop-filter:
-        blur(12px);
-
+    background: rgba(255, 255, 255, .14);
     color: white;
-
     font-family: inherit;
-
     font-size: 16px;
-
     cursor: pointer;
-
-    transition:
-        .3s ease;
-
-    box-shadow:
-        0 5px 20px rgba(0, 0, 0, .15);
+    transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .16);
 }
-
 
 .music-btn:hover {
-
-    background:
-        rgba(255, 255, 255, .20);
-
-    transform:
-        translateY(-2px);
+    background: rgba(255, 255, 255, .22);
+    transform: translateY(-2px);
 }
-
 
 .music-btn.playing {
-
-    box-shadow:
-        0 0 20px rgba(255, 70, 150, .8);
-
-    animation:
-        musicPulse 1.2s ease-in-out infinite;
+    box-shadow: 0 0 18px rgba(255, 70, 150, .75);
+    animation: musicPulse 1.4s ease-in-out infinite;
 }
-
 
 @keyframes musicPulse {
-
-    0%,
-    100% {
-        box-shadow:
-            0 0 10px rgba(255, 70, 150, .5);
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(255, 70, 150, .45);
     }
-
     50% {
-        box-shadow:
-            0 0 25px rgba(255, 70, 150, 1);
+        box-shadow: 0 0 22px rgba(255, 70, 150, .9);
     }
 }
-
-
-@media (max-width: 600px) {
-
-    .music-btn {
-
-        padding:
-            11px 18px;
-
-        font-size: 16px;
-    }
-}
-
 
 .heart-btn {
-
     width: 42px;
     height: 42px;
-
-    border:
-        1px solid rgba(255, 255, 255, .28);
-
+    border: 1px solid rgba(255, 255, 255, .28);
     border-radius: 50%;
-
-    background:
-        rgba(255, 255, 255, .12);
-
-    backdrop-filter:
-        blur(12px);
-
+    background: rgba(255, 255, 255, .14);
     color: white;
-
     font-size: 20px;
-
     cursor: pointer;
-
-    transition:
-        .3s ease;
+    transition: transform .25s ease, background .25s ease;
 }
-
 
 .heart-btn:hover {
-
-    transform:
-        scale(1.1);
-
-    background:
-        rgba(255, 255, 255, .22);
+    transform: scale(1.08);
+    background: rgba(255, 255, 255, .22);
 }
-
 
 /* ========================================
    LOGO
 ======================================== */
 
 .logo {
-
     text-align: center;
 }
 
-
 .logo h1 {
-
     font-size: 24px;
-
     letter-spacing: 2px;
-
     font-weight: 700;
-
     text-shadow:
-
-        0 0 10px rgba(255, 255, 255, .8),
-
-        0 0 25px rgba(255, 80, 160, .6);
+        0 0 10px rgba(255, 255, 255, .75),
+        0 0 22px rgba(255, 80, 160, .55);
 }
 
-
 .logo-line {
-
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
     gap: 8px;
-
     margin-top: 2px;
 }
 
-
 .logo-line i {
-
     width: 48px;
-
     height: 2px;
-
     display: block;
-
     background: white;
-
-    box-shadow:
-
-        0 0 8px white,
-
-        0 0 15px #ff5c9a;
+    box-shadow: 0 0 8px white, 0 0 14px #ff5c9a;
 }
-
 
 /* ========================================
    MAIN
 ======================================== */
 
 main {
-
     width: 100%;
-
     max-width: 850px;
-
-    margin:
-        0 auto;
-
-    padding:
-        0 0 50px;
-
+    margin: 0 auto;
+    padding: 0 0 50px;
     position: relative;
-
     z-index: 10;
 }
-
 
 /* ========================================
    CARD
 ======================================== */
 
 .card {
-
     position: relative;
-
     width: 100%;
-
     height: 410px;
-
     overflow: hidden;
-
     border-radius: 30px;
-
     background:
-
-        radial-gradient(circle at 75% 48%,
-            rgba(255, 190, 215, .75),
-            transparent 35%),
-
-        linear-gradient(135deg,
-            #fff5f7,
-            #ffeef3);
-
-    color:
-        var(--text-dark);
-
+        radial-gradient(circle at 75% 48%, rgba(255, 190, 215, .75), transparent 35%),
+        linear-gradient(135deg, #fff5f7, #ffeef3);
+    color: var(--text-dark);
     box-shadow:
-
-        0 25px 60px rgba(0, 0, 0, .35),
-
-        0 0 30px rgba(255, 80, 160, .3),
-
-        inset 0 0 40px rgba(255, 255, 255, .6);
-
-    animation:
-        cardIn 1s cubic-bezier(.2, .7, .3, 1);
+        0 22px 50px rgba(0, 0, 0, .32),
+        0 0 24px rgba(255, 80, 160, .25),
+        inset 0 0 30px rgba(255, 255, 255, .55);
+    animation: cardIn .9s cubic-bezier(.2, .7, .3, 1) both;
 }
-
 
 @keyframes cardIn {
-
     from {
-
         opacity: 0;
-
-        transform:
-            translateY(35px) scale(.97);
+        transform: translate3d(0, 28px, 0) scale(.97);
     }
-
     to {
-
         opacity: 1;
-
-        transform:
-            translateY(0) scale(1);
+        transform: translate3d(0, 0, 0) scale(1);
     }
 }
-
 
 /* ========================================
    TEXT
 ======================================== */
 
 .text-content {
-
     position: absolute;
-
     left: 50px;
-
     top: 65px;
-
     width: 38%;
-
     z-index: 10;
 }
 
-
 .text-content .line {
-
     position: absolute;
-
     left: -20px;
-
     top: -5px;
-
     width: 3px;
-
     height: 172px;
-
     border-radius: 10px;
-
-    background:
-
-        linear-gradient(to bottom,
-            #d90051,
-            #ff397d);
+    background: linear-gradient(to bottom, #d90051, #ff397d);
 }
-
 
 .text-content h2 {
-
     margin-bottom: 18px;
-
     font-size: 18px;
-
     line-height: 1.4;
-
     font-weight: 700;
-
-    color:
-        #57162f;
+    color: #57162f;
 }
-
 
 .text-content h2 span {
-
     display: inline-block;
-
-    animation:
-        heartBeat 1.4s ease-in-out infinite;
+    animation: heartBeat 2000ms ease-in-out infinite;
 }
-
 
 @keyframes heartBeat {
-
-    0%,
-    100% {
-        transform:
-            scale(1);
+    0%, 100% {
+        transform: scale(1);
     }
-
     50% {
-        transform:
-            scale(1.25);
+        transform: scale(1.22);
     }
 }
-
 
 .text-content p {
-
     max-width: 285px;
-
     font-size: 14px;
-
     line-height: 1.65;
-
-    color:
-        #64213b;
+    color: #64213b;
 }
-
 
 /* ========================================
    TREE AREA
 ======================================== */
 
 .tree-area {
-
     position: absolute;
-
     right: -10px;
-
     bottom: 15px;
-
     width: 62%;
-
     height: 380px;
-
     z-index: 4;
 }
 
-
 .tree {
-
     position: absolute;
-
     left: 50%;
-
     bottom: 0;
-
     width: 430px;
-
     height: 390px;
-
-    transform:
-        translateX(-50%);
+    transform: translateX(-50%);
 }
-
 
 /* ========================================
    TRUNK
 ======================================== */
 
 .trunk {
-
     position: absolute;
-
     left: 50%;
-
     bottom: 0;
-
     width: 58px;
-
     height: 205px;
-
-    transform:
-        translateX(-50%) scaleY(0);
-
-    transform-origin:
-        bottom;
-
+    transform: translateX(-50%) scaleY(0);
+    transform-origin: bottom;
     background:
-
         linear-gradient(90deg,
             #481307 0%,
             #6e2814 20%,
@@ -583,109 +315,61 @@ main {
             #c26532 55%,
             #7b2e16 75%,
             #461207 100%);
-
-    clip-path:
-        polygon(35% 0,
-            65% 0,
-            84% 100%,
-            16% 100%);
-
-    filter:
-        drop-shadow(0 4px 4px rgba(70, 0, 0, .25));
-
-    animation:
-        trunkGrow 1.5s ease-out forwards;
+    clip-path: polygon(35% 0, 65% 0, 84% 100%, 16% 100%);
+    animation: trunkGrow 2000ms ease-out forwards;
 }
 
-
 @keyframes trunkGrow {
-
     to {
-
-        transform:
-            translateX(-50%) scaleY(1);
+        transform: translateX(-50%) scaleY(1);
     }
 }
 
-
 /* ========================================
-   LOVE LEAVES
+   LOVE LEAVES & ROCKET-BURST-FALL ANIMATION
 ======================================== */
 
 .love-leaves {
     position: absolute;
     left: 50%;
     top: 0;
-
     width: 430px;
     height: 310px;
-
     transform: translateX(-50%);
-
     pointer-events: none;
-
     z-index: 5;
 }
 
-
-/* ========================================
-   LOVE / DAUN (MENYATU -> MEROKET -> MELEDAK -> JATUH)
-======================================== */
-
 .love {
     position: absolute;
-
     display: block;
-
     line-height: 1;
-
     opacity: 0;
-
     user-select: none;
-
     pointer-events: none;
-
-    transform:
-        translate(-50%, -50%) translateY(-35px) rotate(var(--rotation)) scale(.65);
+    transform: translate(-50%, -50%) translateY(-30px) rotate(var(--rotation, 0deg)) scale(.65);
 }
 
 .love.alive {
-    animation:
-        leafAppear 1.15s cubic-bezier(.22, 1, .36, 1) forwards;
+    animation: leafAppear 2000ms cubic-bezier(.22, 1, .36, 1) forwards;
 }
 
 @keyframes leafAppear {
-
     0% {
         opacity: 0;
-
-        transform:
-            translate(-50%, -50%) translateY(-35px) rotate(var(--rotation)) scale(.65);
+        transform: translate(-50%, -50%) translateY(-30px) rotate(var(--rotation, 0deg)) scale(.65);
     }
-
-    45% {
-        opacity: .75;
-
-        transform:
-            translate(-50%, -50%) translateY(6px) rotate(var(--rotation)) scale(1.08);
+    55% {
+        opacity: .85;
+        transform: translate(-50%, -50%) translateY(4px) rotate(var(--rotation, 0deg)) scale(1.05);
     }
-
-    70% {
-        opacity: .95;
-
-        transform:
-            translate(-50%, -50%) translateY(-2px) rotate(var(--rotation)) scale(.96);
-    }
-
     100% {
         opacity: 1;
-
-        transform:
-            translate(-50%, -50%) translateY(0) rotate(var(--rotation)) scale(var(--scale));
+        transform: translate(-50%, -50%) translateY(0) rotate(var(--rotation, 0deg)) scale(var(--scale, 1));
     }
 }
 
-/* Fase 1 & 2: Daun menyatu ke titik kumpul lalu meroket naik */
+/* Fase 1 & 2: Daun menyatu lalu meroket ke atas */
 .love-leaves .love.leaf-rocket {
     animation: leafGatherAndLaunch var(--rocket-dur, 3000ms) cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
     will-change: transform, opacity;
@@ -694,28 +378,25 @@ main {
 @keyframes leafGatherAndLaunch {
     0% {
         opacity: 1;
-        transform:
-            translate(-50%, -50%) rotate(var(--rotation, 0deg)) scale(var(--scale, 1));
+        transform: translate(-50%, -50%) rotate(var(--rotation, 0deg)) scale(var(--scale, 1));
     }
-
     22% {
         opacity: 1;
         transform:
-            translate(calc(-50% + var(--gx, 0px)),
-                calc(-50% + var(--gy, 0px))) rotate(0deg) scale(0.85);
+            translate(calc(-50% + var(--gx, 0px)), calc(-50% + var(--gy, 0px)))
+            rotate(0deg) scale(0.88);
     }
-
     100% {
         opacity: 1;
         transform:
-            translate(calc(-50% + var(--gx, 0px) + var(--drift-x, 0px)),
-                calc(-50% + var(--gy, 0px) - var(--launch-y, 240px))) rotate(var(--launch-rot, -15deg)) scale(1.22);
+            translate(calc(-50% + var(--gx, 0px) + var(--drift-x, 0px)), calc(-50% + var(--gy, 0px) - var(--launch-y, 240px)))
+            rotate(var(--launch-rot, -15deg)) scale(1.18);
     }
 }
 
 /* Fase 3: Meledak kencang dari titik puncak roket */
 .love-leaves .love.leaf-burst-out {
-    animation: leafBurstOut var(--burst-dur, 1150ms) cubic-bezier(0.14, 0.85, 0.25, 1) forwards !important;
+    animation: leafBurstOut var(--burst-dur, 2000ms) cubic-bezier(0.14, 0.85, 0.25, 1) forwards !important;
     will-change: transform, opacity;
 }
 
@@ -723,52 +404,84 @@ main {
     0% {
         opacity: 1;
         transform:
-            translate(calc(-50% + var(--origin-x, 0px)),
-                calc(-50% + var(--origin-y, -240px))) scale(1.2);
+            translate(calc(-50% + var(--origin-x, 0px)), calc(-50% + var(--origin-y, -240px)))
+            scale(1.15);
     }
-
     100% {
         opacity: 0;
         transform:
-            translate(calc(-50% + var(--origin-x, 0px) + var(--bx, 0px)),
-                calc(-50% + var(--origin-y, -240px) + var(--by, 0px))) rotate(var(--brot, 360deg)) scale(0.35);
+            translate(calc(-50% + var(--origin-x, 0px) + var(--bx, 0px)), calc(-50% + var(--origin-y, -240px) + var(--by, 0px)))
+            rotate(var(--brot, 360deg)) scale(0.35);
     }
 }
 
-/* Daun yang jatuh melayang setelah ledakan */
+/* Daun meluncur ke atas seperti roket di layar */
+.rocket-leaf-up {
+    position: fixed;
+    left: var(--rlx, 50%);
+    bottom: -36px;
+    z-index: 954;
+    pointer-events: none;
+    user-select: none;
+    font-size: var(--rlsize, 24px);
+    color: var(--rlcolor, #ff2f70);
+    transform: translate3d(-50%, 0, 0);
+    will-change: transform, opacity;
+    animation: rocketLeafUpAnim var(--rldur, 2000ms) cubic-bezier(0.2, 0.85, 0.35, 1) forwards;
+}
+
+@keyframes rocketLeafUpAnim {
+    0% {
+        opacity: 0.95;
+        transform: translate3d(-50%, 0, 0) rotate(-8deg) scale(0.95);
+    }
+    75% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(calc(-50% + var(--rldrift, 0px)), var(--rly, -70vh), 0) rotate(12deg) scale(1.12);
+    }
+}
+
+/* Percikan daun meledak di atas lalu jatuh sampai bawah */
+.burst-leaf-down,
 .falling-leaf {
     position: fixed;
     left: var(--fx, 50%);
-    top: var(--fy, 30%);
+    top: var(--fy, 25%);
     z-index: 955;
     pointer-events: none;
     user-select: none;
-    font-size: var(--fsize, 24px);
+    font-size: var(--fsize, 22px);
     color: var(--fcolor, #ff2f70);
-    transform: translate(-50%, -50%);
+    transform: translate3d(-50%, -50%, 0);
     will-change: transform, opacity;
-    animation: leafFallDrift var(--fdur, 2.4s) ease-in forwards;
+    animation: leafFallDrift var(--fdur, 2400ms) cubic-bezier(0.22, 0.85, 0.35, 1) forwards;
 }
 
 @keyframes leafFallDrift {
     0% {
-        opacity: 0.95;
-        transform: translate(-50%, -50%) translateX(0px) rotate(0deg);
+        opacity: 1;
+        transform: translate3d(-50%, -50%, 0) rotate(0deg) scale(0.75);
     }
-
-    35% {
+    18% {
+        opacity: 1;
+        transform:
+            translate3d(calc(-50% + var(--fburstx, 30px)), calc(-50% + var(--fbursty, -35px)), 0)
+            rotate(85deg) scale(1.1);
+    }
+    55% {
         opacity: 0.9;
-        transform: translate(-50%, -50%) translateX(var(--fsway, 35px)) rotate(110deg);
+        transform:
+            translate3d(calc(-50% + var(--fburstx, 30px) + var(--fsway, 30px)), calc(-50% + var(--ffall, 420px) * 0.5), 0)
+            rotate(220deg) scale(0.95);
     }
-
-    70% {
-        opacity: 0.65;
-        transform: translate(-50%, -50%) translateX(calc(var(--fsway, 35px) * -0.8)) rotate(240deg);
-    }
-
     100% {
         opacity: 0;
-        transform: translate(-50%, -50%) translateX(var(--fsway, 35px)) translateY(var(--ffall, 360px)) rotate(380deg);
+        transform:
+            translate3d(calc(-50% + var(--fburstx, 30px) - var(--fsway, 30px)), calc(-50% + var(--ffall, 420px)), 0)
+            rotate(360deg) scale(0.75);
     }
 }
 
@@ -776,54 +489,52 @@ main {
 .blast-ring {
     position: fixed;
     left: var(--rx, 50%);
-    top: var(--ry, 40%);
-    width: 36px;
-    height: 36px;
+    top: var(--ry, 30%);
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
     border: 3px solid rgba(255, 120, 185, 0.9);
-    box-shadow: 0 0 24px rgba(255, 50, 140, 0.75);
-    transform: translate(-50%, -50%) scale(0.2);
+    transform: translate3d(-50%, -50%, 0) scale(0.2);
     pointer-events: none;
     z-index: 950;
-    animation: blastRingAnim 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    will-change: transform, opacity;
+    animation: blastRingAnim 2000ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes blastRingAnim {
     0% {
         opacity: 0.95;
-        transform: translate(-50%, -50%) scale(0.2);
+        transform: translate3d(-50%, -50%, 0) scale(0.2);
     }
-
     100% {
         opacity: 0;
-        transform: translate(-50%, -50%) scale(8.5);
+        transform: translate3d(-50%, -50%, 0) scale(7.5);
     }
 }
 
 .chain-spark {
     position: fixed;
     left: var(--sx, 50%);
-    top: var(--sy, 40%);
-    font-size: var(--ssize, 22px);
-    transform: translate(-50%, -50%);
+    top: var(--sy, 30%);
+    font-size: var(--ssize, 20px);
+    transform: translate3d(-50%, -50%, 0);
     pointer-events: none;
     user-select: none;
     z-index: 960;
     will-change: transform, opacity;
-    animation: chainSparkAnim var(--sdur, 1.4s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: chainSparkAnim var(--sdur, 2000ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes chainSparkAnim {
     0% {
         opacity: 1;
-        transform: translate(-50%, -50%) scale(0.6) rotate(0deg);
+        transform: translate3d(-50%, -50%, 0) scale(0.6) rotate(0deg);
     }
-
     100% {
         opacity: 0;
         transform:
-            translate(calc(-50% + var(--stx, 120px)),
-                calc(-50% + var(--sty, -120px))) scale(1.15) rotate(var(--srot, 360deg));
+            translate3d(calc(-50% + var(--stx, 110px)), calc(-50% + var(--sty, -110px)), 0)
+            scale(1.1) rotate(var(--srot, 360deg));
     }
 }
 
@@ -834,98 +545,91 @@ main {
     animation: none !important;
 }
 
+/* Daun & konfeti turun berhamburan memenuhi seluruh layar */
+.screen-scatter {
+    position: fixed;
+    left: var(--scx, 50%);
+    top: -40px;
+    z-index: 952;
+    pointer-events: none;
+    user-select: none;
+    font-size: var(--scsize, 20px);
+    color: var(--sccolor, #ff2f70);
+    transform: translate3d(-50%, 0, 0);
+    will-change: transform, opacity;
+    animation: screenScatterFall var(--scdur, 3200ms) linear forwards;
+}
+
+@keyframes screenScatterFall {
+    0% {
+        opacity: 0;
+        transform: translate3d(-50%, 0, 0) rotate(0deg) scale(0.8);
+    }
+    12% {
+        opacity: 0.95;
+    }
+    50% {
+        opacity: 0.9;
+        transform: translate3d(calc(-50% + var(--scsway, 40px)), 50vh, 0) rotate(190deg) scale(1);
+    }
+    85% {
+        opacity: 0.7;
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(calc(-50% + var(--scsway, 40px) * -0.7), 108vh, 0) rotate(390deg) scale(0.85);
+    }
+}
 
 /* ========================================
    COUNTDOWN
 ======================================== */
 
 .countdown {
-
     position: absolute;
-
     left: 50px;
-
     bottom: 24px;
-
     z-index: 20;
 }
 
-
-.countdown>p {
-
+.countdown > p {
     margin-bottom: 9px;
-
     font-size: 13px;
-
     font-style: italic;
-
-    color:
-        #4d2535;
+    color: #4d2535;
 }
 
-
 .time-boxes {
-
     display: flex;
-
     gap: 8px;
 }
 
-
 .time-box {
-
     width: 66px;
-
     min-height: 68px;
-
-    padding:
-        7px 3px;
-
-    border:
-        1px solid #f2b4c8;
-
+    padding: 7px 3px;
+    border: 1px solid #f2b4c8;
     border-radius: 12px;
-
-    background:
-        rgba(255, 255, 255, .40);
-
+    background: rgba(255, 255, 255, .48);
     text-align: center;
-
-    box-shadow:
-
-        inset 0 0 10px rgba(255, 100, 150, .08);
+    box-shadow: inset 0 0 8px rgba(255, 100, 150, .08);
 }
 
-
 .time-box strong {
-
     display: block;
-
-    color:
-        #b50948;
-
+    color: #b50948;
     font-size: 24px;
-
     line-height: 1.15;
-
     font-weight: 700;
 }
 
-
 .time-box span {
-
     display: block;
-
     margin-top: 4px;
-
-    color:
-        #9c1948;
-
+    color: #9c1948;
     font-size: 9px;
-
     font-weight: 600;
 }
-
 
 .party-banner {
     display: none;
@@ -943,88 +647,48 @@ body.after-time .party-banner {
     display: inline-block;
 }
 
-
 /* ========================================
    BOTTOM LINE
 ======================================== */
 
 .bottom-line {
-
     position: absolute;
-
     left: 40px;
-
     right: 40px;
-
     bottom: 8px;
-
     height: 1px;
-
-    background:
-        rgba(170, 30, 75, .7);
-
+    background: rgba(170, 30, 75, .7);
     z-index: 20;
 }
 
-
 .bottom-line span {
-
     position: absolute;
-
     left: 50%;
-
     top: -14px;
-
-    transform:
-        translateX(-50%);
-
-    padding:
-        0 12px;
-
-    background:
-        #fff0f4;
-
-    color:
-        #c51150;
-
+    transform: translateX(-50%);
+    padding: 0 12px;
+    background: #fff0f4;
+    color: #c51150;
     font-size: 21px;
-
     line-height: 1;
 }
-
 
 /* ========================================
    MESSAGE
 ======================================== */
 
 .message-section {
-
-    padding:
-        35px 0 20px;
-
+    padding: 35px 0 20px;
     text-align: center;
 }
 
-
 .script-title {
-
     margin-bottom: 22px;
-
-    font-family:
-        "Dancing Script",
-        cursive;
-
+    font-family: "Dancing Script", cursive;
     font-size: 42px;
-
     color: white;
-
-    text-shadow:
-
-        0 0 10px #ff4f98,
-
-        0 0 25px #ff176b;
+    text-shadow: 0 0 10px #ff4f98, 0 0 22px #ff176b;
 }
-
 
 .message-box {
     position: relative;
@@ -1033,17 +697,11 @@ body.after-time .party-banner {
     padding: 24px 30px;
     text-align: center;
     border-radius: 22px;
-    background: linear-gradient(135deg,
-            rgba(255, 105, 170, .12),
-            rgba(255, 255, 255, .05));
-    border: 1px solid rgba(255, 140, 190, .22);
-    box-shadow:
-        0 15px 40px rgba(0, 0, 0, .25),
-        0 0 25px rgba(255, 50, 140, .12),
-        inset 0 1px 0 rgba(255, 255, 255, .08);
-    backdrop-filter: blur(12px);
+    background: linear-gradient(135deg, rgba(255, 105, 170, .16), rgba(255, 255, 255, .08));
+    border: 1px solid rgba(255, 140, 190, .24);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .08);
     overflow: hidden;
-    transition: .4s ease;
+    transition: transform .3s ease, border-color .3s ease;
 }
 
 .message-box::before {
@@ -1054,6 +712,7 @@ body.after-time .party-banner {
     font-size: 55px;
     color: rgba(255, 100, 170, .08);
     transform: rotate(-15deg);
+    pointer-events: none;
 }
 
 .message-box::after {
@@ -1064,248 +723,139 @@ body.after-time .party-banner {
     font-size: 60px;
     color: rgba(255, 100, 170, .07);
     transform: rotate(15deg);
+    pointer-events: none;
 }
 
 .message-box:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
     border-color: rgba(255, 130, 180, .4);
-    box-shadow:
-        0 20px 50px rgba(0, 0, 0, .3),
-        0 0 35px rgba(255, 50, 140, .2);
 }
 
 .message-box p {
     position: relative;
     z-index: 2;
     margin: 0;
-    color: rgba(255, 255, 255, .82);
+    color: rgba(255, 255, 255, .86);
     font-size: 15px;
     line-height: 1.8;
     letter-spacing: .3px;
 }
-
-@media (max-width: 600px) {
-    .message-box {
-        width: 92%;
-        padding: 20px;
-    }
-
-    .message-box p {
-        font-size: 13px;
-    }
-}
-
 
 /* ========================================
    GIFT BUTTON
 ======================================== */
 
 .gift-btn {
-
     margin-top: 18px;
-
     min-width: 205px;
-
-    padding:
-        12px 28px;
-
+    padding: 12px 28px;
     border: 0;
-
     border-radius: 30px;
-
-    background:
-
-        linear-gradient(135deg,
-            #ff397d,
-            #ec075f);
-
+    background: linear-gradient(135deg, #ff397d, #ec075f);
     color: white;
-
     font-family: inherit;
-
     font-size: 14px;
-
     font-weight: 700;
-
     cursor: pointer;
-
-    box-shadow:
-
-        0 5px 20px rgba(255, 30, 120, .55);
-
-    transition:
-        .25s ease;
+    box-shadow: 0 5px 18px rgba(255, 30, 120, .5);
+    transition: transform .22s ease, box-shadow .22s ease;
 }
-
 
 .gift-btn:hover {
-
-    transform:
-        translateY(-3px) scale(1.03);
-
-    box-shadow:
-
-        0 8px 30px rgba(255, 30, 120, .8);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 24px rgba(255, 30, 120, .72);
 }
-
 
 .gift-btn:active {
-
-    transform:
-        scale(.97);
+    transform: scale(.97);
 }
-
 
 /* ========================================
    FOOTER
 ======================================== */
 
 .down-arrow {
-
     margin-top: 8px;
-
     font-size: 25px;
-
-    animation:
-        arrowMove 1.5s ease-in-out infinite;
+    animation: arrowMove 2000ms ease-in-out infinite;
 }
-
 
 @keyframes arrowMove {
-
-    0%,
-    100% {
-        transform:
-            translateY(0);
+    0%, 100% {
+        transform: translateY(0);
     }
-
     50% {
-        transform:
-            translateY(7px);
+        transform: translateY(7px);
     }
 }
-
 
 .footer-text {
-
     margin-top: 5px;
-
     font-size: 10px;
-
     opacity: .75;
 }
-
 
 /* ========================================
    FLOATING HEARTS
 ======================================== */
 
 .floating-heart {
-
     position: fixed;
-
     left: 0;
-
     bottom: -50px;
-
     z-index: 50;
-
     pointer-events: none;
-
     user-select: none;
-
-    filter:
-        drop-shadow(0 0 7px currentColor);
-
-    animation:
-        floatHeart linear forwards;
+    will-change: transform, opacity;
+    animation: floatHeart linear forwards;
 }
 
-
 @keyframes floatHeart {
-
     0% {
-
-        transform:
-            translateY(0) rotate(-10deg) scale(.7);
-
+        transform: translate3d(0, 0, 0) rotate(-10deg) scale(.7);
         opacity: 0;
     }
-
     10% {
         opacity: .85;
     }
-
     50% {
-
-        transform:
-            translateY(-55vh) rotate(12deg) scale(1);
+        transform: translate3d(0, -55vh, 0) rotate(12deg) scale(1);
     }
-
     100% {
-
-        transform:
-            translateY(-120vh) rotate(-15deg) scale(.8);
-
+        transform: translate3d(0, -120vh, 0) rotate(-15deg) scale(.8);
         opacity: 0;
     }
 }
-
 
 .gift-heart {
-
     position: fixed;
-
     left: 50%;
-
     top: 55%;
-
     z-index: 9999;
-
     pointer-events: none;
-
     font-size: 25px;
-
-    transform:
-        translate(-50%, -50%) scale(0);
-
-    animation:
-        giftExplosion 1.4s cubic-bezier(.15, .8, .3, 1) forwards;
-
-    filter:
-        drop-shadow(0 0 8px currentColor);
+    transform: translate3d(-50%, -50%, 0) scale(0);
+    will-change: transform, opacity;
+    animation: giftExplosion 2000ms cubic-bezier(.15, .8, .3, 1) forwards;
 }
-
 
 @keyframes giftExplosion {
-
     0% {
-
         opacity: 1;
-
-        transform:
-            translate(-50%, -50%) scale(0);
+        transform: translate3d(-50%, -50%, 0) scale(0);
     }
-
     20% {
-
         transform:
-
-            translate(calc(-50% + var(--x) * .25),
-                calc(-50% + var(--y) * .25)) scale(1.2);
+            translate3d(calc(-50% + var(--x, 0px) * .25), calc(-50% + var(--y, 0px) * .25), 0)
+            scale(1.2);
     }
-
     100% {
-
         opacity: 0;
-
         transform:
-
-            translate(calc(-50% + var(--x)),
-                calc(-50% + var(--y))) scale(.5);
+            translate3d(calc(-50% + var(--x, 0px)), calc(-50% + var(--y, 0px)), 0)
+            scale(.5);
     }
 }
-
 
 /* ========================================
    POPUP & POLAROID PHOTOS
@@ -1322,28 +872,16 @@ body.after-time .party-banner {
     display: flex;
     align-items: center;
     gap: 15px;
-
     padding: 15px;
-
     margin-bottom: 20px;
-
     border-radius: 18px;
-
-    background:
-        linear-gradient(135deg,
-            rgba(255, 90, 160, .15),
-            rgba(255, 255, 255, .05));
-
+    background: linear-gradient(135deg, rgba(255, 90, 160, .15), rgba(255, 255, 255, .05));
     border: 1px solid rgba(255, 130, 180, .2);
-
     text-align: left;
 }
 
-.memory-preview>span {
+.memory-preview > span {
     font-size: 35px;
-
-    filter:
-        drop-shadow(0 0 10px rgba(255, 80, 160, .7));
 }
 
 .memory-preview div {
@@ -1370,14 +908,11 @@ body.after-time .party-banner {
     justify-content: center;
     padding: 20px;
     background:
-        radial-gradient(circle at center,
-            rgba(255, 70, 150, .18),
-            transparent 45%),
-        rgba(12, 0, 10, .82);
-    backdrop-filter: blur(10px);
+        radial-gradient(circle at center, rgba(255, 70, 150, .18), transparent 45%),
+        rgba(12, 0, 10, .84);
     opacity: 0;
     visibility: hidden;
-    transition: .4s ease;
+    transition: opacity .35s ease, visibility .35s ease;
     z-index: 9999;
 }
 
@@ -1393,37 +928,18 @@ body.after-time .party-banner {
     padding: 55px 40px 30px;
     text-align: center;
     border-radius: 32px;
-    background:
-        linear-gradient(145deg,
-            rgba(255, 230, 242, .97),
-            rgba(255, 210, 232, .95));
+    background: linear-gradient(145deg, rgba(255, 230, 242, .98), rgba(255, 210, 232, .96));
     color: #4b172b;
     border: 1px solid rgba(255, 255, 255, .7);
-    box-shadow:
-        0 35px 100px rgba(0, 0, 0, .55),
-        0 0 60px rgba(255, 40, 140, .3);
-    transform: translateY(30px) scale(.88);
-    transition: .5s cubic-bezier(.17, .67, .35, 1.25);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, .48), 0 0 40px rgba(255, 40, 140, .25);
+    transform: translate3d(0, 24px, 0) scale(.9);
+    transition: transform .4s cubic-bezier(.17, .67, .35, 1.2);
     overflow: visible;
     z-index: 10;
 }
 
 .popup.active .popup-content {
-    transform: translateY(0) scale(1);
-}
-
-.popup-content::before {
-    content: "";
-    position: absolute;
-    width: 220px;
-    height: 220px;
-    top: -110px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(255, 90, 160, .2);
-    border-radius: 50%;
-    filter: blur(50px);
-    pointer-events: none;
+    transform: translate3d(0, 0, 0) scale(1);
 }
 
 .popup .close {
@@ -1438,24 +954,24 @@ body.after-time .party-banner {
     justify-content: center;
     border-radius: 50%;
     border: 1px solid rgba(160, 50, 100, .12);
-    background: rgba(255, 255, 255, .65);
+    background: rgba(255, 255, 255, .75);
     color: #9c4268;
     font-size: 24px;
     line-height: 1;
     cursor: pointer;
-    transition: .3s;
+    transition: transform .25s ease, background .25s ease, color .25s ease;
     z-index: 20;
 }
 
 .popup .close:hover {
-    transform: rotate(90deg) scale(1.08);
+    transform: rotate(90deg) scale(1.06);
     background: #ff77a9;
     color: white;
 }
 
 .big-heart {
     font-size: 65px;
-    animation: heartBeat 1s ease-in-out infinite;
+    animation: heartBeat 2000ms ease-in-out infinite;
 }
 
 .birthday-icon {
@@ -1468,19 +984,15 @@ body.after-time .party-banner {
     justify-content: center;
     font-size: 43px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, .55);
-    box-shadow:
-        0 10px 30px rgba(255, 70, 140, .18);
-    animation: birthdayPulse 2s ease-in-out infinite;
+    background: rgba(255, 255, 255, .65);
+    box-shadow: 0 10px 25px rgba(255, 70, 140, .18);
+    animation: birthdayPulse 2000ms ease-in-out infinite;
 }
 
 @keyframes birthdayPulse {
-
-    0%,
-    100% {
+    0%, 100% {
         transform: scale(1);
     }
-
     50% {
         transform: scale(1.06);
     }
@@ -1557,12 +1069,12 @@ body.after-time .party-banner {
     font-weight: 700;
     cursor: pointer;
     box-shadow: 0 10px 25px rgba(220, 50, 120, .3);
-    transition: .3s;
+    transition: transform .25s ease, box-shadow .25s ease;
 }
 
 .memory-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 15px 30px rgba(220, 50, 120, .4);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(220, 50, 120, .38);
 }
 
 .popup-close-btn {
@@ -1579,9 +1091,7 @@ body.after-time .party-banner {
     position: absolute;
     z-index: 5;
     opacity: 0;
-    transition:
-        opacity .7s ease,
-        transform .7s cubic-bezier(.2, .8, .2, 1);
+    transition: opacity .55s ease, transform .55s cubic-bezier(.2, .8, .2, 1);
 }
 
 .popup.active .popup-photo {
@@ -1600,8 +1110,7 @@ body.after-time .party-banner {
     padding: 8px 8px 30px;
     background: white;
     border-radius: 3px;
-    box-shadow:
-        0 15px 35px rgba(0, 0, 0, .35);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .3);
 }
 
 .polaroid img {
@@ -1626,127 +1135,39 @@ body.after-time .party-banner {
     transform: rotate(-8deg);
 }
 
+.heart-photo::before,
+.heart-photo img {
+    clip-path: polygon(
+        50% 100%, 43% 93%, 35% 86%, 25% 76%, 15% 65%, 7% 54%,
+        3% 43%, 4% 32%, 10% 22%, 20% 15%, 31% 13%, 40% 17%,
+        50% 27%, 60% 17%, 69% 13%, 80% 15%, 90% 22%, 96% 32%,
+        97% 43%, 93% 54%, 85% 65%, 75% 76%, 65% 86%, 57% 93%
+    );
+}
+
 .heart-photo::before {
     content: "";
     position: absolute;
     inset: -5px;
     background: #ff72a7;
     z-index: -1;
-    clip-path: polygon(50% 100%,
-            43% 93%,
-            35% 86%,
-            25% 76%,
-            15% 65%,
-            7% 54%,
-            3% 43%,
-            4% 32%,
-            10% 22%,
-            20% 15%,
-            31% 13%,
-            40% 17%,
-            50% 27%,
-            60% 17%,
-            69% 13%,
-            80% 15%,
-            90% 22%,
-            96% 32%,
-            97% 43%,
-            93% 54%,
-            85% 65%,
-            75% 76%,
-            65% 86%,
-            57% 93%);
 }
 
-.heart-photo img {
-    clip-path: polygon(50% 100%,
-            43% 93%,
-            35% 86%,
-            25% 76%,
-            15% 65%,
-            7% 54%,
-            3% 43%,
-            4% 32%,
-            10% 22%,
-            20% 15%,
-            31% 13%,
-            40% 17%,
-            50% 27%,
-            60% 17%,
-            69% 13%,
-            80% 15%,
-            90% 22%,
-            96% 32%,
-            97% 43%,
-            93% 54%,
-            85% 65%,
-            75% 76%,
-            65% 86%,
-            57% 93%);
-}
+.photo-left-1 { left: calc(50% - 350px); top: 20%; transform: rotate(-10deg); }
+.photo-left-2 { left: calc(50% - 365px); top: 48%; transform: rotate(-8deg); }
+.photo-left-3 { left: calc(50% - 340px); bottom: 12%; transform: rotate(7deg); }
+.photo-right-1 { right: calc(50% - 365px); top: 17%; transform: rotate(8deg); }
+.photo-right-2 { right: calc(50% - 350px); top: 45%; transform: rotate(9deg); }
+.photo-right-3 { right: calc(50% - 365px); bottom: 10%; transform: rotate(-7deg); }
 
-.photo-left-1 {
-    left: calc(50% - 350px);
-    top: 20%;
-    transform: rotate(-10deg);
-}
-
-.photo-left-2 {
-    left: calc(50% - 365px);
-    top: 48%;
-    transform: rotate(-8deg);
-}
-
-.photo-left-3 {
-    left: calc(50% - 340px);
-    bottom: 12%;
-    transform: rotate(7deg);
-}
-
-.photo-right-1 {
-    right: calc(50% - 365px);
-    top: 17%;
-    transform: rotate(8deg);
-}
-
-.photo-right-2 {
-    right: calc(50% - 350px);
-    top: 45%;
-    transform: rotate(9deg);
-}
-
-.photo-right-3 {
-    right: calc(50% - 365px);
-    bottom: 10%;
-    transform: rotate(-7deg);
-}
-
-.popup.active .photo-left-1 {
-    transform: rotate(-10deg) translateY(-5px);
-}
-
-.popup.active .photo-left-2 {
-    transform: rotate(-8deg) translateY(5px);
-}
-
-.popup.active .photo-left-3 {
-    transform: rotate(7deg) translateY(-5px);
-}
-
-.popup.active .photo-right-1 {
-    transform: rotate(8deg) translateY(-5px);
-}
-
-.popup.active .photo-right-2 {
-    transform: rotate(9deg) translateY(5px);
-}
-
-.popup.active .photo-right-3 {
-    transform: rotate(-7deg) translateY(-5px);
-}
+.popup.active .photo-left-1 { transform: rotate(-10deg) translateY(-5px); }
+.popup.active .photo-left-2 { transform: rotate(-8deg) translateY(5px); }
+.popup.active .photo-left-3 { transform: rotate(7deg) translateY(-5px); }
+.popup.active .photo-right-1 { transform: rotate(8deg) translateY(-5px); }
+.popup.active .photo-right-2 { transform: rotate(9deg) translateY(5px); }
+.popup.active .photo-right-3 { transform: rotate(-7deg) translateY(-5px); }
 
 @media (max-width: 900px) {
-
     .popup-photo {
         display: none;
     }
@@ -1770,306 +1191,173 @@ body.after-time .party-banner {
     }
 }
 
-
 /* ========================================
    RESPONSIVE
 ======================================== */
 
 @media (max-width: 700px) {
-
     header {
-
         min-height: 75px;
-
-        padding:
-            16px 15px;
+        padding: 16px 15px;
     }
-
 
     .logo h1 {
         font-size: 19px;
     }
 
-
     .logo-line i {
         width: 32px;
     }
 
-
     .music-btn {
-
-        padding:
-            8px 13px;
-
+        padding: 8px 13px;
         font-size: 12px;
     }
 
-
     .heart-btn {
-
         width: 38px;
         height: 38px;
-
         font-size: 18px;
     }
 
-
     main {
-
-        padding:
-            0 12px 35px;
+        padding: 0 12px 35px;
     }
 
-
     .card {
-
         height: 620px;
-
         border-radius: 25px;
     }
 
-
     .text-content {
-
         left: 32px;
-
         top: 35px;
-
-        width:
-            calc(100% - 64px);
+        width: calc(100% - 64px);
     }
 
-
     .text-content .line {
-
         left: -13px;
-
         height: 120px;
     }
 
-
     .text-content h2 {
-
         font-size: 16px;
-
         margin-bottom: 12px;
     }
 
-
     .text-content p {
-
         max-width: 250px;
-
         font-size: 12px;
-
         line-height: 1.55;
     }
 
-
     .tree-area {
-
         left: 0;
-
         right: 0;
-
         bottom: 105px;
-
         width: 100%;
-
         height: 330px;
     }
-
 
     .tree {
-
         width: 360px;
-
         height: 330px;
-
-        transform:
-            translateX(-50%) scale(.84);
-
-        transform-origin:
-            bottom center;
+        transform: translateX(-50%) scale(.84);
+        transform-origin: bottom center;
     }
 
-
     .countdown {
-
         left: 25px;
-
         bottom: 24px;
     }
 
-
-    .countdown>p {
-
+    .countdown > p {
         font-size: 12px;
-
         margin-bottom: 7px;
     }
 
-
     .time-boxes {
-
         gap: 5px;
     }
 
-
     .time-box {
-
         width: 63px;
-
         min-height: 62px;
-
-        padding:
-            7px 2px;
+        padding: 7px 2px;
     }
-
 
     .time-box strong {
         font-size: 21px;
     }
 
-
     .time-box span {
         font-size: 8px;
     }
 
-
     .bottom-line {
-
         left: 22px;
-
         right: 22px;
-
         bottom: 7px;
     }
 
-
     .message-section {
-
         padding-top: 28px;
     }
 
-
     .script-title {
-
         font-size: 38px;
-
         margin-bottom: 18px;
     }
 
-
     .message-box {
-
         width: 94%;
-
         padding: 20px;
-
         border-radius: 18px;
     }
 
-
     .message-box p {
-
         font-size: 12px;
-
         line-height: 1.65;
     }
 
-
     .gift-btn {
-
         min-width: 190px;
-
-        padding:
-            11px 20px;
-
+        padding: 11px 20px;
         font-size: 13px;
     }
-
 
     .footer-text {
         font-size: 9px;
     }
 }
 
-
 @media (max-width: 390px) {
-
     .card {
         height: 600px;
     }
-
 
     .text-content {
         left: 28px;
     }
 
-
     .tree-area {
-
         bottom: 105px;
-
         height: 300px;
     }
 
-
     .tree {
-
-        transform:
-            translateX(-50%) scale(.76);
+        transform: translateX(-50%) scale(.76);
     }
-
 
     .countdown {
         left: 20px;
     }
 
-
     .time-box {
         width: 58px;
     }
 
-
     .time-box strong {
         font-size: 19px;
     }
-    /* Daun & konfeti turun berhamburan memenuhi seluruh layar */
-.screen-scatter {
-    position: fixed;
-    left: var(--scx, 50%);
-    top: -40px;
-    z-index: 952;
-    pointer-events: none;
-    user-select: none;
-    font-size: var(--scsize, 22px);
-    color: var(--sccolor, #ff2f70);
-    filter: drop-shadow(0 0 6px rgba(255, 80, 160, 0.45));
-    transform: translate(-50%, 0);
-    will-change: transform, opacity;
-    animation: screenScatterFall var(--scdur, 3.2s) linear forwards;
-}
-
-@keyframes screenScatterFall {
-    0% {
-        opacity: 0;
-        transform: translate(-50%, 0) translateX(0px) rotate(0deg) scale(0.8);
-    }
-    12% {
-        opacity: 0.95;
-    }
-    50% {
-        opacity: 0.9;
-        transform: translate(-50%, 50vh) translateX(var(--scsway, 45px)) rotate(190deg) scale(1);
-    }
-    85% {
-        opacity: 0.7;
-    }
-    100% {
-        opacity: 0;
-        transform: translate(-50%, 108vh) translateX(calc(var(--scsway, 45px) * -0.7)) rotate(390deg) scale(0.85);
-    }
-}
 }

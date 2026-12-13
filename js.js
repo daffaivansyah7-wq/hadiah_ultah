@@ -54,6 +54,7 @@ function createTreeLeaves() {
     }
 
     positions.sort((a, b) => a.top - b.top);
+    const fragment = document.createDocumentFragment();
 
     positions.forEach((position, index) => {
         const heart = document.createElement("div");
@@ -81,7 +82,7 @@ function createTreeLeaves() {
         heart.style.setProperty("--scale", scale);
         heart.style.animationDelay = `${index * 0.004}s`;
 
-        leafContainer.appendChild(heart);
+        fragment.appendChild(heart);
 
         setTimeout(() => {
             if (heart.dataset.blasted !== "true") {
@@ -89,6 +90,8 @@ function createTreeLeaves() {
             }
         }, 300);
     });
+
+    leafContainer.appendChild(fragment);
 }
 
 createTreeLeaves();
@@ -132,6 +135,7 @@ function setCountdown(days, hours, minutes, seconds) {
 }
 
 function spawnShockwave(xPercent = 64, yPercent = 28) {
+    if (document.hidden) return;
     requestAnimationFrame(() => {
         const ring = document.createElement("div");
         ring.className = "blast-ring";
@@ -142,7 +146,8 @@ function spawnShockwave(xPercent = 64, yPercent = 28) {
     });
 }
 
-function burstAt(xPercent, yPercent, count = 45) {
+function burstAt(xPercent, yPercent, count = 20) {
+    if (document.hidden) return;
     const emojis = ["🎉", "🎊", "❤️", "💖", "💗", "✨", "🎂", "🌸", "⭐", "🎈", "💝", "🥳"];
 
     requestAnimationFrame(() => {
@@ -154,11 +159,11 @@ function burstAt(xPercent, yPercent, count = 45) {
             el.textContent = emojis[i % emojis.length];
 
             const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.55;
-            const dist = 125 + Math.random() * 310;
+            const dist = 125 + Math.random() * 280;
             const stx = `${Math.cos(angle) * dist}px`;
             const sty = `${Math.sin(angle) * dist - 45}px`;
             const srot = `${Math.floor((Math.random() - 0.5) * 720)}deg`;
-            const ssize = `${18 + Math.floor(Math.random() * 18)}px`;
+            const ssize = `${18 + Math.floor(Math.random() * 16)}px`;
             const sdur = `${1.15 + Math.random() * 0.85}s`;
 
             el.style.setProperty("--sx", `${xPercent}%`);
@@ -177,7 +182,8 @@ function burstAt(xPercent, yPercent, count = 45) {
     });
 }
 
-function spawnFallingLeaves(xPercent = 64, yPercent = 28, total = 36) {
+function spawnFallingLeaves(xPercent = 64, yPercent = 28, total = 14) {
+    if (document.hidden) return;
     requestAnimationFrame(() => {
         const fragment = document.createDocumentFragment();
 
@@ -188,10 +194,10 @@ function spawnFallingLeaves(xPercent = 64, yPercent = 28, total = 36) {
 
             const fx = Math.min(92, Math.max(8, xPercent + (Math.random() - 0.5) * 34));
             const fy = Math.min(60, Math.max(10, yPercent + (Math.random() - 0.5) * 18));
-            const fsize = `${18 + Math.floor(Math.random() * 16)}px`;
+            const fsize = `${18 + Math.floor(Math.random() * 14)}px`;
             const fcolor = colors[Math.floor(Math.random() * colors.length)];
             const fsway = `${Math.floor((Math.random() - 0.5) * 90)}px`;
-            const ffall = `${260 + Math.floor(Math.random() * 240)}px`;
+            const ffall = `${280 + Math.floor(Math.random() * 240)}px`;
             const fdur = `${1.9 + Math.random() * 1.1}s`;
 
             leaf.style.setProperty("--fx", `${fx}%`);
@@ -211,11 +217,12 @@ function spawnFallingLeaves(xPercent = 64, yPercent = 28, total = 36) {
     });
 }
 
-function spawnFullScreenScatter(total = 75, staggerMs = 25) {
+function spawnFullScreenScatter(total = 25, staggerMs = 45) {
     const items = ["♥", "💖", "💗", "✨", "🎉", "🎊", "🌸", "💕", "⭐"];
 
     for (let i = 0; i < total; i++) {
         setTimeout(() => {
+            if (document.hidden) return;
             const el = document.createElement("div");
             el.className = "screen-scatter";
 
@@ -223,9 +230,9 @@ function spawnFullScreenScatter(total = 75, staggerMs = 25) {
             el.textContent = symbol;
 
             const scx = `${2 + Math.random() * 96}%`;
-            const scsize = `${16 + Math.floor(Math.random() * 18)}px`;
-            const scsway = `${Math.floor((Math.random() - 0.5) * 140)}px`;
-            const scdur = `${2.5 + Math.random() * 1.8}s`;
+            const scsize = `${16 + Math.floor(Math.random() * 16)}px`;
+            const scsway = `${Math.floor((Math.random() - 0.5) * 130)}px`;
+            const scdur = `${2.5 + Math.random() * 1.6}s`;
 
             el.style.setProperty("--scx", scx);
             el.style.setProperty("--scsize", scsize);
@@ -336,10 +343,11 @@ function explodeRocketLeaves(burstDurationMs = 1150) {
 function startContinuousSpread() {
     if (ambientSpreadTimer) return;
     ambientSpreadTimer = setInterval(() => {
+        if (document.hidden) return;
         const rx1 = 12 + Math.random() * 76;
         const ry1 = 14 + Math.random() * 72;
-        burstAt(rx1, ry1, 14);
-    }, 1150);
+        burstAt(rx1, ry1, 8);
+    }, 2200);
 }
 
 function runChainExplosion(withSequence) {
@@ -358,35 +366,35 @@ function runChainExplosion(withSequence) {
         // 0ms: Semua daun menyatu lalu meluncur ke atas (3 detik)
         startRocketGatherAndLaunch(3000);
 
-        // 3000ms: Meledak besar + daun berjatuhan + turun berhamburan full layar
+        // 3000ms: Meledak (jumlah dikurangi biar nggak kebanyakan)
         setTimeout(() => {
             document.body.classList.add("blast-spread");
             explodeRocketLeaves(1150);
             spawnShockwave(64, 24);
-            burstAt(64, 24, 65);
-            spawnFallingLeaves(64, 26, 38);
-            spawnFullScreenScatter(75, 25);
+            burstAt(64, 24, 24);
+            spawnFallingLeaves(64, 26, 14);
+            spawnFullScreenScatter(25, 45);
         }, 3000);
 
-        // 3450ms - 4450ms: Ledakan-ledakan kecil menyebar
+        // 3450ms - 4450ms: Ledakan-ledakan kecil menyebar (dikurangi juga)
         setTimeout(() => {
             spawnShockwave(32, 42);
-            burstAt(32, 42, 22);
+            burstAt(32, 42, 10);
         }, 3450);
 
         setTimeout(() => {
             spawnShockwave(76, 38);
-            burstAt(76, 38, 22);
+            burstAt(76, 38, 10);
         }, 3800);
 
         setTimeout(() => {
-            burstAt(48, 74, 24);
-            burstAt(22, 68, 18);
+            burstAt(48, 74, 10);
+            burstAt(22, 68, 8);
         }, 4150);
 
         setTimeout(() => {
-            burstAt(78, 66, 18);
-            burstAt(52, 34, 20);
+            burstAt(78, 66, 8);
+            burstAt(52, 34, 8);
         }, 4450);
 
         // 8000ms: Popup kartu ucapan muncul otomatis
@@ -399,7 +407,7 @@ function runChainExplosion(withSequence) {
         document.body.classList.add("blast-spread");
         lockLeavesAfterBlast();
         spawnShockwave(50, 45);
-        burstAt(50, 45, 36);
+        burstAt(50, 45, 16);
     }
 
     startContinuousSpread();
@@ -566,11 +574,11 @@ const symbols = [
     "💕"
 ];
 
-const MAX_HEARTS = 25;
+const MAX_HEARTS = 15;
 let floatingHeartCount = 0;
 
 function createFloatingHeart(options = {}) {
-    if (floatingHeartCount >= MAX_HEARTS) {
+    if (document.hidden || floatingHeartCount >= MAX_HEARTS) {
         return;
     }
 
@@ -603,19 +611,20 @@ function startFloatingHearts() {
 
     setTimeout(() => {
         heartInterval = setInterval(() => {
-            if (Math.random() > 0.55) {
+            if (document.hidden || Math.random() > 0.5) {
                 return;
             }
             createFloatingHeart();
-        }, 700);
+        }, 1200);
     }, 2500);
 }
 
 startFloatingHearts();
 
-function heartExplosion(amount = 30) {
+function heartExplosion(amount = 18) {
     for (let i = 0; i < amount; i++) {
         setTimeout(() => {
+            if (document.hidden) return;
             const heart = document.createElement("div");
             heart.className = "gift-heart";
             heart.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
@@ -647,14 +656,14 @@ function openGift() {
     if (!popup) return;
 
     popup.classList.add("active");
-    heartExplosion(30);
+    heartExplosion(18);
 
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < 6; i++) {
         setTimeout(() => {
             createFloatingHeart({
                 size: Math.random() * 18 + 20
             });
-        }, i * 100);
+        }, i * 120);
     }
 }
 
